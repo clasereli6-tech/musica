@@ -13,3 +13,5 @@ Viento. Fotos de Wikimedia Commons, recortadas: Trompeta, Amada44 (CC BY-SA 3.0)
 Partituras de colores con sonido, por @ravalmes: `partitura-maria-tenia-un-corderito.html`, `partitura-himno-de-la-alegria.html`, `partitura-los-pollitos.html` y `partitura-debajo-de-un-boton.html`.
 
 Estas cuatro llevan la partitura en movimiento y el carrillón debajo. La versión quieta, con la canción entera a la vista, está en `partitura-entera-*.html`.
+
+Vídeos «La nota SI» (`nota-si.mp4`) y «La nota DO agudo» (`nota-do-agudo.mp4`), de @ravalmes. Voz sintética: Piper, modelo es_ES-sharvard-medium, entrenado con Sharvard Corpus (CC BY 3.0).
