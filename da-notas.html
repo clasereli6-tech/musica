@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Da notas?</title>
-<meta name="claude:search" content="Juego de música para niños de 7 años: se escucha cada instrumento de percusión y se guarda en la caja de afinación determinada o indeterminada. Incluye 18 instrumentos con dibujo y sonido y repaso de los fallos. Actividad de clasificar instrumentos.">
+<meta name="claude:search" content="Juego de música para niños de 7 años: se escucha cada instrumento de percusión y se guarda en la caja de afinación determinada o indeterminada. Incluye 18 instrumentos con foto y sonido y repaso de los fallos. Actividad de clasificar instrumentos.">
 <!-- Sonidos: FluidR3 Mono GM, licencia MIT. Copyright Frank Wen 2000-2002, Michael Cowgill 2014-2016, Ethan Winer 2002, Michael Schorsch 2016. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <style>
@@ -43,6 +43,8 @@ main{flex:1;min-height:0;width:100%;max-width:1160px;margin:auto;padding:0 16px 
 @media (max-height:480px){header{padding:5px 16px}header img{width:34px;height:34px}h1{font-size:19px}h1 small{display:none}main{gap:6px;padding-bottom:8px}#say{min-height:36px;font-size:16px;padding:3px 14px}.u{flex-direction:row;font-size:16px}.u svg{width:46%;height:100%}.u .alt{width:38px}#unir>div{gap:7px}#caja{padding:14px}#caja h2{font-size:26px}#caja p{margin:5px 0}.fb{margin-top:8px}}
 @media (min-width:900px) and (min-height:600px){#say{font-size:23px;min-height:66px}h1{font-size:32px}header img{width:58px;height:58px}}
 #cre{display:block;max-width:1160px;margin:18px auto 0;color:#fff;font-size:13px;line-height:1.35}
+header>*{min-width:0}header img{flex:none}#ron{flex:none;white-space:nowrap}
+@media(max-width:480px){header h1{font-size:19px}#ron{font-size:14px;padding:6px 10px}}
 
 #zona{flex:1;min-height:0;display:grid;grid-template:minmax(0,1.05fr) minmax(0,1fr)/repeat(2,minmax(0,1fr));gap:12px}
 #act{grid-column:1/-1;background:var(--paper);border-radius:20px;box-shadow:0 6px 0 var(--dark);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0}#act>svg{flex:1;min-height:0;width:100%}#act span{display:flex;align-items:center;gap:10px;font-size:clamp(20px,3.4vw,32px);font-weight:800}#act .alt{width:38px;height:38px}

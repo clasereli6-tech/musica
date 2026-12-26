@@ -42,6 +42,9 @@ main{flex:1;min-height:0;width:100%;max-width:1160px;margin:auto;padding:0 16px 
 @media (max-width:520px){.u{flex-direction:column;gap:2px;font-size:17px}.u svg{width:100%;flex:1;height:auto}.u .alt{flex:none;height:42px}}
 @media (max-height:480px){header{padding:5px 16px}header img{width:34px;height:34px}h1{font-size:19px}h1 small{display:none}main{gap:6px;padding-bottom:8px}#say{min-height:36px;font-size:16px;padding:3px 14px}.u{flex-direction:row;font-size:16px}.u svg{width:46%;height:100%}.u .alt{width:38px}#unir>div{gap:7px}#caja{padding:14px}#caja h2{font-size:26px}#caja p{margin:5px 0}.fb{margin-top:8px}}
 @media (min-width:900px) and (min-height:600px){#say{font-size:23px;min-height:66px}h1{font-size:32px}header img{width:58px;height:58px}}
+#cre{display:block;max-width:1160px;margin:18px auto 0;color:#fff;font-size:13px;line-height:1.35}
+header>*{min-width:0}header img{flex:none}#ron{flex:none;white-space:nowrap}
+@media(max-width:480px){header h1{font-size:19px}#ron{font-size:14px;padding:6px 10px}}
 
 #uno{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}#st{flex:1;min-height:0;width:100%;background:var(--paper);border-radius:14px;box-shadow:0 6px 0 var(--dark)}
 #fic{flex:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;margin-top:4px}#fic button{width:clamp(56px,10vw,84px);height:clamp(56px,10vw,84px);border-radius:50%;background:var(--c);border:3px solid var(--ink);font-size:clamp(19px,3vw,28px);font-weight:800}#fic .sel{outline:6px solid var(--sun)}
@@ -77,7 +80,7 @@ function unir({pares,izq,der,alElegir,alAcertar,alFallar,fin}){
  function raya(){const s=$('lin');if(!s)return;const o=$('unir').getBoundingClientRect();s.innerHTML=ok.map((k,i)=>{const a=I[k].getBoundingClientRect(),b=D[k].getBoundingClientRect(),x=a.right-o.left,y=a.top+a.height/2-o.top,x2=b.left-o.left,y2=b.top+b.height/2-o.top;return`<path d="M${x} ${y}L${x2} ${y2}" stroke="${TINTA[i%4]}" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="9" fill="${TINTA[i%4]}"/><circle cx="${x2}" cy="${y2}" r="9" fill="${TINTA[i%4]}"/>`}).join('')}
  onresize=raya}
 const ALT='<svg class="alt" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#1c2b33"/><path d="M15 25H23L33 16V44L23 35H15Z" fill="#fff"/><path d="M39 22Q45 30 39 38M44 17Q53 30 44 43" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>';
-function explora(v){$('exp').innerHTML='<p>Toca cada instrumento y escucha cómo suena.<button id="xe">Volver</button></p><div>'+Object.keys(INS).map(k=>`<button class="ins" data-k="${k}">${dib(k)}${INS[k][0]}</button>`).join('')+'</div>';$('exp').hidden=false;$('exp').querySelectorAll('.ins').forEach(b=>b.onclick=()=>toca(b.dataset.k));$('xe').onclick=()=>{$('exp').hidden=true;v()}}
+function explora(v){$('exp').innerHTML='<p>Toca cada instrumento y escucha cómo suena.<button id="xe">Volver</button></p><div>'+Object.keys(INS).map(k=>`<button class="ins" data-k="${k}">${dib(k)}${INS[k][0]}</button>`).join('')+'</div>'+(typeof CREDITO==='string'?'<small id="cre">'+CREDITO+'</small>':'');$('exp').hidden=false;$('exp').querySelectorAll('.ins').forEach(b=>b.onclick=()=>toca(b.dataset.k));$('xe').onclick=()=>{$('exp').hidden=true;v()}}
 const N=[['DO','#d8262c','Debajo, con su rayita',523.25],['RE','#f08a1c','Justo debajo de la 1ª línea',587.33],['MI','#f5c518','1ª línea',659.25],['FA','#4cae3a','1er espacio',698.46],['SOL','#3aa9e0','2ª línea',783.99],['LA','#1f3a93','2º espacio',880],['SI','#8e3fb0','3ª línea',987.77],["DO’",'#d8262c','3er espacio',1046.5]];
 let ord=[],sel=null,puestas=[],fa=new Set(),paso=0,bien=0;
 const cl=i=>i===2||i===4?'#1c2b33':'#fff';
