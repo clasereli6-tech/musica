@@ -42,6 +42,11 @@ let ac,on=0,tm=0,vi=[];const lit=i=>document.querySelectorAll('.k').forEach(e=>e
 function nota(k,d){const t=ac.currentTime+.01,f=HZ[K.indexOf(k)],g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.7,d*1.3));[[1,1],[2.76,.28],[5.4,.1]].forEach(([m,a])=>{const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f*m;q.gain.value=a;o.connect(q);q.connect(g);o.start(t);o.stop(t+Math.max(.8,d*1.4));vi.push(o)})}
 function parar(){on=0;clearTimeout(tm);vi.forEach(o=>{try{o.stop()}catch(e){}});vi=[];lit(-1)}
 function paso(i,v=0){if(!on)return;if(i>=N.length){if(S.r&&!v)return paso(0,1);parar();return}const d=N[i].d*60/+$('v').value;vi=vi.slice(-9);if(N[i].k!='r')nota(N[i].k,d);lit(i);tm=setTimeout(()=>paso(i+1,v),d*1000)}
-$('a').onclick=async()=>{try{parar();ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();on=1;paso(0)}catch(e){console.error(e)}};
+// En iPhone el audio puede quedarse interrumpido o parado: se detecta y se crea de nuevo
+let auL=null,auD=false,auE=null;document.addEventListener('visibilitychange',()=>{if(document.hidden)auD=true});
+function auCrea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{auL=null};auL=null;auD=false;}
+const auParado=()=>auL&&ac.state==='running'&&performance.now()-auL.p>400&&ac.currentTime-auL.c<.05;
+async function auVivo(){if(!ac||auD||ac.state==='closed'||auParado())auCrea();for(let k=0;k<2&&ac.state!=='running';k++){if(k)auCrea();await Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}if(!auL)auL={p:performance.now(),c:ac.currentTime};return ac.state==='running'}
+$('a').onclick=async()=>{try{parar();await(auE||(auE=auVivo().finally(()=>{auE=null})));on=1;paso(0)}catch(e){console.error(e)}};
 $('b').onclick=parar;$('v').oninput=()=>{$('t').textContent=$('v').value};
 </script></body></html>

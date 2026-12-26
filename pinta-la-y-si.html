@@ -59,7 +59,12 @@ const BOL=[{LA:4,SI:4},{LA:4,SI:4},{LA:3,SI:3,SOL:2},{FA:2,SOL:2,LA:2,SI:2}];
 let filas=[],f=0,i=0,fallos=0,ok=[],mal={},total={},son=true,ac,libre=false,tocando=-1,rep=false,tm=[];
 const mezcla=b=>{const a=K.flatMap(k=>Array(b[k]||0).fill(k));for(let v=0;v<99;v++){for(let q=a.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[a[q],a[r]]=[a[r],a[q]]}if(!a.some((x,q)=>q&&x===a[q-1]))break}return a};
 // ---- sonido
-async function audio(){if(!son)return;if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')await ac.resume()}
+// En iPhone el audio puede quedarse interrumpido o parado: se detecta y se crea de nuevo
+let auL=null,auD=false,auE=null;document.addEventListener('visibilitychange',()=>{if(document.hidden)auD=true});
+function auCrea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{auL=null};auL=null;auD=false;}
+const auParado=()=>auL&&ac.state==='running'&&performance.now()-auL.p>400&&ac.currentTime-auL.c<.05;
+async function auVivo(){if(!ac||auD||ac.state==='closed'||auParado())auCrea();for(let k=0;k<2&&ac.state!=='running';k++){if(k)auCrea();await Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}if(!auL)auL={p:performance.now(),c:ac.currentTime};return ac.state==='running'}
+const audio=()=>son?auE||(auE=auVivo().finally(()=>{auE=null})):Promise.resolve();
 async function suena(h,v=.35,largo=1.2){try{await audio();if(!son||!ac)return;for(const[m,a]of[[1,1],[2.76,.28],[5.4,.1]]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=h*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+largo/m**.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+largo+.1)}}catch(e){console.error(e)}}
 // ---- dibujo
 function dibuja(salpica=-1){const s=$('st'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!filas[f])return;

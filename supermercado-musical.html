@@ -73,7 +73,12 @@ $('hero').innerHTML=`<svg viewBox="0 0 640 250" role="img" aria-label="Supermerc
 
 /* sonido */
 let ac,out,vs=[],cola=[];
-async function audio(){try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state!=='running')await ac.resume();return true}catch(e){return false}}
+// En iPhone el audio puede quedarse interrumpido o parado: se detecta y se crea de nuevo
+let auL=null,auD=false,auE=null;document.addEventListener('visibilitychange',()=>{if(document.hidden)auD=true});
+function auCrea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{auL=null};auL=null;auD=false;out=ac.createDynamicsCompressor();out.connect(ac.destination)}
+const auParado=()=>auL&&ac.state==='running'&&performance.now()-auL.p>400&&ac.currentTime-auL.c<.05;
+async function auVivo(){if(!ac||auD||ac.state==='closed'||auParado())auCrea();for(let k=0;k<2&&ac.state!=='running';k++){if(k)auCrea();await Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}if(!auL)auL={p:performance.now(),c:ac.currentTime};return ac.state==='running'}
+const audio=()=>(auE||(auE=auVivo().finally(()=>{auE=null}))).catch(()=>false);
 function son(f,t,d,v,ty){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v*.8,t+Math.max(.02,d-.05));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02);vs.push(o)}
 const pulso=(t,f)=>son(f?330:220,t,.06,f?.28:.16,'square'),flauta=(t,d)=>{son(659.26,t,d,.3,'triangle');son(1318.5,t,d,.06,'sine')};
 function calla(){vs.forEach(o=>{try{o.stop()}catch(e){}});vs=[];cola=[];document.querySelectorAll('.luz').forEach(e=>e.classList.remove('luz'))}

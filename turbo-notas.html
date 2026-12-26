@@ -127,10 +127,12 @@ function dibG(q,o){$('gran').innerHTML=staff(q,o);$('gran').setAttribute('aria-l
 
 /* ---------- sonido: carrillón ---------- */
 let ac,out,voces=[],cola=[];
-async function audio(){
-try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}
-if(ac.state!=='running')await ac.resume();return true}catch(e){$('msg').textContent='No hay sonido. Pulsa Escuchar.';return false}}
+// En iPhone el audio puede quedarse interrumpido o parado: se detecta y se crea de nuevo
+let auL=null,auD=false,auE=null;document.addEventListener('visibilitychange',()=>{if(document.hidden)auD=true});
+function auCrea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{auL=null};auL=null;auD=false;out=ac.createDynamicsCompressor();out.connect(ac.destination)}
+const auParado=()=>auL&&ac.state==='running'&&performance.now()-auL.p>400&&ac.currentTime-auL.c<.05;
+async function auVivo(){if(!ac||auD||ac.state==='closed'||auParado())auCrea();for(let k=0;k<2&&ac.state!=='running';k++){if(k)auCrea();await Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}if(!auL)auL={p:performance.now(),c:ac.currentTime};return ac.state==='running'}
+async function audio(){try{if(await(auE||(auE=auVivo().finally(()=>{auE=null}))))return true}catch(e){}$('msg').textContent='No hay sonido. Pulsa Escuchar.';return false}
 function osc(f,t,d,v,type='sine'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02);voces.push(o);o.onended=()=>voces=voces.filter(x=>x!==o)}
 function campana(n,t,d=1.1){osc(HZ[n],t,d,.34);osc(HZ[n]*2,t,d*.6,.1);osc(HZ[n]*4,t,d*.22,.06);osc(HZ[n]/2,t,d*.5,.05,'triangle')}
 function callar(){clearTimeout(espera);voces.forEach(o=>{try{o.stop()}catch(e){}});voces=[];cola=[];luz=-1;$$('.son').forEach(e=>e.classList.remove('son'))}
