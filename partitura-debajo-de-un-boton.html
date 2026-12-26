@@ -8,7 +8,7 @@ button{font-family:inherit;font-weight:600;font-size:clamp(13px,2.3vw,23px);line
 label{display:flex;align-items:center;gap:6px}input{width:clamp(70px,24vw,270px)}
 #s{display:block;width:100%;max-width:min(1100px,calc((100vh - 96px)*2.62));background:#fff;border-radius:12px;margin-top:clamp(4px,1vh,10px)}
 .n{transition:transform .08s;transform-box:fill-box;transform-origin:center}.on .n{transform:scale(1.45)}.on text{font-weight:800;fill:#000}.h{opacity:0}.on .h{opacity:.45}
-@media(max-width:480px){p,.pp{display:none}}@media(max-height:250px){h1{display:none}#s{max-width:min(100%,calc((100vh - 52px)*2.62))}.r{flex-wrap:nowrap}input{width:clamp(44px,17vw,120px)}button{padding:8px 11px}}@media(prefers-reduced-motion:reduce){.n{transition:none}}
+@media(max-width:480px){p,.pp{display:none}}@media(max-height:250px){h1{display:none}#s{max-width:min(100%,calc((100vh - 52px)*2.62))}.r{flex-wrap:nowrap}input{width:clamp(44px,17vw,120px)}button{padding:8px 11px}}@media(max-height:250px) and (max-width:340px){#t{display:none}.r{gap:5px}button{padding:8px 10px}}@media(prefers-reduced-motion:reduce){.n{transition:none}}
 </style></head><body>
 <h1>DEBAJO DE UN BOTÓN</h1><p>@ravalmes</p>
 <div class="r"><button id="a">▶ Reproducir</button><button id="b">■ Parar</button><label><span aria-hidden="true">🐢</span><input id="v" type="range" min="40" max="140" value="80" aria-label="Velocidad en pulsos por minuto"><span aria-hidden="true">🐇</span><b id="t">80</b><span class="pp">pulsos por minuto</span></label></div>
