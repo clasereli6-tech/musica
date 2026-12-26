@@ -23,7 +23,7 @@ h1{font-size:28px;font-weight:800;line-height:1;margin-right:auto}h1 small{displ
 .tren{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:760px;width:100%;margin:auto}
 .f{position:relative;border:4px solid var(--k);border-radius:16px;padding:7px;background:var(--n);display:block;width:100%}
 .f.c{background:var(--c)}.f.v{background:#fff8;border-style:dashed}.f svg{display:block;width:100%;background:#fff;border-radius:9px}
-.f.v svg{background:none}.f.luz{transform:translateY(-6px)}.f.luz svg{background:#ffeb9c}.f i{position:absolute;right:-6px;top:-10px;width:30px;height:30px;border-radius:50%;font:800 19px/30px sans-serif;color:#fff;text-align:center}.f i.ok{background:#2c7d41}.f i.ko{background:#c2410c}
+.f.v svg{background:none}.f.v.luz{background:#ffeb9c}.f.v.luz svg{background:none}.f.luz{transform:translateY(-6px)}.f.luz svg{background:#ffeb9c}.f i{position:absolute;right:-6px;top:-10px;width:30px;height:30px;border-radius:50%;font:800 19px/30px sans-serif;color:#fff;text-align:center}.f i.ok{background:#2c7d41}.f i.ko{background:#c2410c}
 .p{text-align:center;font-weight:800;font-size:22px;line-height:1.1;margin-top:4px}.p.n{color:#1f5fae}.p.c{color:#a85a00}
 .ops{display:grid;gap:14px;max-width:560px;width:100%;margin:auto}.ops button{background:#fff;padding:10px}.ops .bien{background:#a9e5b3}.ops .mal{background:#ffd0b0}
 .fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
@@ -48,9 +48,16 @@ const tren=(p,txt,t)=>`<div class="tren">${p.map((k,i)=>`<div>${caja(k,i,t)}${tx
 let ac,buf={},vs=[],tms=[],BT=.9,modo='',n=0,pts=0,sol=[],hecho=false,mio=[],ult='';
 let TV=1,AY=true;
 const N=5,az=a=>a[Math.floor(Math.random()*a.length)];
-async function audio(){if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')await ac.resume();
+// En iPhone el audio puede quedarse «interrumpido» o con el reloj parado: se detecta y se crea de nuevo
+let FIN=0,lc=null,dudo=false,enc=null;const esp=t=>new Promise(r=>setTimeout(r,t));
+function crea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{lc=null};lc=null;dudo=false}
+const parado=()=>lc&&ac.state==='running'&&performance.now()-lc.p>400&&ac.currentTime-lc.c<.05;
+const audio=()=>enc||(enc=audio1().finally(()=>{enc=null}));
+async function audio1(){if(!ac||dudo||ac.state==='closed'||parado())crea();
+ for(let k=0;k<2&&ac.state!=='running';k++){if(k)crea();await Promise.race([ac.resume().catch(()=>{}),esp(700)])}
+ if(!lc)lc={p:performance.now(),c:ac.currentTime};
  for(const k in VOZ)if(!buf[k])try{const b=Uint8Array.from(atob(VOZ[k].split(',')[1]),c=>c.charCodeAt(0)).buffer;buf[k]=await ac.decodeAudioData(b)}catch(e){console.error(e)}}
-const calla=()=>{vs.forEach(v=>{try{v.stop()}catch(e){}});vs=[];tms.forEach(clearTimeout);tms=[];document.querySelectorAll('.luz').forEach(e=>e.classList.remove('luz'))};
+const calla=()=>{vs.forEach(v=>{try{v.stop()}catch(e){}});vs=[];tms.forEach(clearTimeout);tms=[];FIN=0;document.querySelectorAll('.luz').forEach(e=>e.classList.remove('luz'))};
 const tono=(t,f,v,d)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);vs.push(o)};
 const pul=(t,v=.18)=>tono(t,820,v,.07),pal=(t,v=.5)=>{const b=ac.createBuffer(1,ac.sampleRate*.09,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/ac.sampleRate/.014);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(ac.destination);s.start(t);vs.push(s)};
 const voz=(k,t,v=1)=>{if(!buf[k])return pal(t);const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=buf[k];s.connect(g).connect(ac.destination);s.start(t);vs.push(s)};
@@ -58,7 +65,7 @@ const alas=(t,f)=>tms.push(setTimeout(f,Math.max(0,(t-ac.currentTime)*1000)));
 const golpes=p=>p.flatMap((k,i)=>k==='c'?[[i,i],[i,i+.5]]:[[i,i]]);
 const luz=(p,t0,q)=>p.forEach((_,i)=>{alas(t0+i*BT,()=>{q().forEach((e,j)=>e.classList.toggle('luz',j===i))})});
 const FS=()=>[...document.querySelectorAll('#ritmo .f')];
-async function suena(p,ver){await audio();calla();const t=ac.currentTime+.15;p.forEach((k,i)=>pul(t+i*BT,.12));golpes(p).forEach(([i,b])=>voz(p[i],t+b*BT));if(ver){luz(p,t,FS);alas(t+p.length*BT,()=>FS().forEach(e=>e.classList.remove('luz')))}return t+p.length*BT}
+async function suena(p,ver,re){await audio();calla();const t=ac.currentTime+.15,c0=ac.currentTime;FIN=t+p.length*BT;if(!re)tms.push(setTimeout(()=>{if(ac.currentTime-c0<.05){dudo=true;suena(p,ver,true)}},450));p.forEach((k,i)=>pul(t+i*BT,.12));golpes(p).forEach(([i,b])=>voz(p[i],t+b*BT));if(ver){luz(p,t,FS);alas(t+p.length*BT,()=>FS().forEach(e=>e.classList.remove('luz')))}return t+p.length*BT}
 const di=(t,c='')=>{const s=$('say');s.className=c;s.firstElementChild.textContent=t};
 const barra=t=>`<div id="say" role="status"><span>${t}</span><span id="pts" aria-label="Ronda ${n} de ${N}">${'★'.repeat(pts)}${'☆'.repeat(N-pts)}</span></div>`;
 const nuevo=()=>{let p;do{p=Array.from({length:4},()=>Math.random()<.5?'n':'c')}while(p.join('')===ult||(n>1&&new Set(p).size<2));ult=p.join('');return p};
@@ -67,20 +74,20 @@ const escalon=()=>{const q=[0,1,1,2,Math.random()<.5?2:3][n-1];let p;do p=baraja
 const baraja=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function menu(){calla();modo='';$('casa').hidden=true;M.innerHTML=`<div id="say"><span>La negra dice «ta». Las dos corcheas dicen «ti-ti».</span></div><div id="menu">${[['aprende','Aprende','Toca y escucha','n'],['elige','Escucha y elige','¿Qué ritmo suena?','c'],['escribe','Dictado','Escribe lo que oyes','n'],['toca','Toca tú','El tambor, paso a paso','c']].map(([k,a,b,f])=>`<button class="b" data-m="${k}">${svg(f)}${a}<small>${b}</small></button>`).join('')}</div>`;M.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{audio().catch(()=>{});modo=b.dataset.m;n=0;pts=0;$('casa').hidden=false;modo==='aprende'?aprende():ronda()})}
 $('casa').onclick=menu;
-function aprende(){mio=['n','c','n','c'];M.innerHTML=`<div id="say" role="status"><span>Pulsa cada figura. Las dos duran un pulso.</span></div><div class="fila">${['n','c'].map(k=>`<div class="pieza"><button class="f ${k}" data-k="${k}" aria-label="Escuchar ${NOM[k]}">${svg(k)}</button><div class="p ${k}">${k==='n'?'ta':'ti-ti'}</div></div>`).join('')}</div><div id="say" style="margin-top:6px"><span>Cambia este ritmo: pulsa una caja.</span></div><div id="ritmo"></div><div class="fila"><button class="b pri" id="oir">▶ Escuchar</button><button class="b" id="jug">Ya lo sé: a jugar</button></div>`;
+function aprende(){mio=['n','c','n','c'];M.innerHTML=`<div id="say" role="status"><span>Pulsa cada figura. Las dos duran un pulso.</span></div><div class="fila">${['n','c'].map(k=>`<div class="pieza"><button class="f ${k}" data-k="${k}" aria-label="Escuchar ${NOM[k]}">${svg(k)}</button><div class="p ${k}">${k==='n'?'ta':'ti-ti'}</div></div>`).join('')}</div><div id="say" style="margin-top:6px"><span>Cambia este ritmo: pulsa una caja.</span></div><div id="ritmo"></div><div class="fila"><button class="b pri" id="oir">▶︎ Escuchar</button><button class="b" id="jug">Ya lo sé: a jugar</button></div>`;
  M.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{await audio();calla();const t=ac.currentTime+.05;pul(t);golpes([b.dataset.k]).forEach(([,q])=>voz(b.dataset.k,t+q*BT));b.classList.add('luz');tms.push(setTimeout(()=>b.classList.remove('luz'),700))});
  const p=()=>{$('ritmo').innerHTML=tren(mio,true,'button');FS().forEach((e,i)=>{e.setAttribute('aria-label','Cambiar '+NOM[mio[i]]);e.onclick=()=>{calla();mio[i]=mio[i]==='n'?'c':'n';p()}})};p();$('oir').onclick=()=>suena(mio,true);$('jug').onclick=()=>{calla();modo='elige';n=pts=0;ronda()}}
 function ronda(){calla();hecho=false;if(n>=N)return fin();n++;BT=modo==='toca'?TV:.9;sol=modo==='toca'?escalon():nuevo();({elige,escribe,toca})[modo]()}
-const sigue=()=>`<div class="fila"><button class="b" id="oir">▶ Otra vez</button><button class="b pri" id="sig" hidden>${n<N?'Siguiente':'Terminar'}</button></div>`;
+const sigue=()=>`<div class="fila"><button class="b" id="oir">▶︎ Otra vez</button><button class="b pri" id="sig" hidden>${n<N?'Siguiente':'Terminar'}</button></div>`;
 const vale=ok=>{hecho=true;if(ok){pts++;$('pts').textContent='★'.repeat(pts)+'☆'.repeat(N-pts)}$('sig').hidden=false;$('sig').onclick=ronda};
 function elige(){const o=[sol];while(o.length<3){const p=[...sol];const v=1+Math.floor(Math.random()*2);baraja([0,1,2,3]).slice(0,v).forEach(i=>p[i]=p[i]==='n'?'c':'n');if(!o.some(x=>x.join()===p.join()))o.push(p)}baraja(o);
  M.innerHTML=barra('Escucha. ¿Qué ritmo suena?')+`<div class="ops">${o.map((p,i)=>`<button class="b" data-o="${i}" aria-label="Ritmo ${i+1}: ${p.map(k=>k==='n'?'ta':'ti-ti').join(', ')}">${tren(p)}</button>`).join('')}</div>`+sigue();
  let f=false;M.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(hecho)return;const ok=o[b.dataset.o]===sol;if(ok){b.classList.add('bien');di(f?'¡Eso es!':'¡Muy bien! A la primera.','bien');vale(!f);b.firstElementChild.id='ritmo';suena(sol,true)}else{f=true;b.classList.add('mal');b.disabled=true;di('Casi. Escucha otra vez y cuenta los pulsos.','mal');suena(sol)}});$('oir').onclick=()=>suena(sol,hecho);suena(sol)}
 function escribe(){mio=[];let f=false;M.innerHTML=barra('Escucha y escribe el ritmo: cuatro pulsos.')+`<div id="ritmo"></div><div class="fila">${['n','c'].map(k=>`<div class="pieza"><button class="f ${k}" data-k="${k}" aria-label="Poner ${NOM[k]}">${svg(k)}</button><div class="p ${k}">${k==='n'?'ta':'ti-ti'}</div></div>`).join('')}</div><div class="fila"><button class="b" id="bor">Borrar</button><button class="b pri" id="com" disabled>Comprobar</button></div>`+sigue();
  const p=()=>{$('ritmo').innerHTML=tren([0,1,2,3].map(i=>mio[i]||''),true,'button');FS().forEach((e,i)=>e.onclick=()=>{if(!hecho&&mio[i]){mio[i]='';p()}});$('com').disabled=[0,1,2,3].some(i=>!mio[i]);$('com').style.opacity=$('com').disabled?.5:1};p();
- M.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{if(hecho)return;const i=[0,1,2,3].find(q=>!mio[q]);if(i===undefined)return;mio[i]=b.dataset.k;p();await audio();calla();const t=ac.currentTime+.03;golpes([b.dataset.k]).forEach(([,q])=>voz(b.dataset.k,t+q*BT))});
- $('bor').onclick=()=>{if(!hecho){calla();mio=[];p()}};$('oir').onclick=()=>suena(sol,hecho);
- $('com').onclick=()=>{if(hecho)return;const mal=[0,1,2,3].filter(i=>mio[i]!==sol[i]);FS().forEach((e,i)=>{e.insertAdjacentHTML('beforeend',mal.includes(i)?'<i class="ko">?</i>':'<i class="ok">✓</i>')});if(!mal.length){di(f?'¡Conseguido!':'¡Muy bien! A la primera.','bien');vale(!f);$('com').hidden=$('bor').hidden=true;suena(sol,true)}else{f=true;di(mal.length===1?'Casi. Escucha otra vez la caja con «?».':`Escucha otra vez las ${mal.length} cajas con «?».`,'mal');suena(sol)}};suena(sol)}
+ M.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{if(hecho)return;const i=[0,1,2,3].find(q=>!mio[q]);if(i===undefined)return;mio[i]=b.dataset.k;p();await audio();if(ac.currentTime<FIN)return;calla();const t=ac.currentTime+.03;golpes([b.dataset.k]).forEach(([,q])=>voz(b.dataset.k,t+q*BT))});
+ $('bor').onclick=()=>{if(!hecho){calla();mio=[];p()}};$('oir').onclick=()=>suena(sol,true);
+ $('com').onclick=()=>{if(hecho)return;const mal=[0,1,2,3].filter(i=>mio[i]!==sol[i]);FS().forEach((e,i)=>{e.insertAdjacentHTML('beforeend',mal.includes(i)?'<i class="ko">?</i>':'<i class="ok">✓</i>')});if(!mal.length){di(f?'¡Conseguido!':'¡Muy bien! A la primera.','bien');vale(!f);$('com').hidden=$('bor').hidden=true;suena(sol,true)}else{f=true;di(mal.length===1?'Casi. Escucha otra vez la caja con «?».':`Escucha otra vez las ${mal.length} cajas con «?».`,'mal');suena(sol,true)}};suena(sol,true)}
 function toca(){let paso='',t0=0,G=golpes(sol),R=[],f=0,ci=0,cg=0,ultimo=0;
  M.innerHTML=barra('')+`<div id="ritmo">${tren(sol,true)}</div><button id="tam" aria-label="Tambor">Tambor</button><div class="fila" id="pasos"><button class="b" id="oir">1 Escucha</button><button class="b" id="lib">2 Sin prisa</button><button class="b" id="emp">3 Con el pulso</button><button class="b pri" id="sig" hidden>${n<N?'Siguiente':'Terminar'}</button></div><div id="vel"><button id="ay" aria-pressed="${AY}">Voz que ayuda</button><button id="len" aria-pressed="${TV>1}">Más lento</button></div>`;
  const F=FS();F.forEach((e,i)=>e.insertAdjacentHTML('afterend',`<div class="pt">${'<b></b>'.repeat(sol[i]==='n'?1:2)}</div>`));
@@ -120,6 +127,6 @@ function mide(Q,p){const G=golpes(p),T=.36;let best=null;for(let d=-.2;d<=.401;d
   const s=D[m][k]-Math.abs(d)*.3;if(!best||s>best.s){const ug=new Set(),uq=new Set();let i=m,j=k;while(i&&j){if(W[i][j]===3){ug.add(--i);uq.add(--j)}else if(W[i][j]===2)j--;else i--}best={s,d,ug,uq}}}
  const v=p.map((_,i)=>G.every(([g],j)=>g!==i||best.ug.has(j))?'ok':'falta');Q.forEach((q,j)=>{if(!best.uq.has(j)){const i=Math.max(0,Math.min(3,Math.floor(q-best.d+.2)));v[i]='mas'}});return v}
 function fin(){calla();M.innerHTML=`<div class="b" id="fin"><h2>${pts===N?'¡Ritmo perfecto!':pts>2?'¡Muy bien!':'¡Buen trabajo!'}</h2><p>Has conseguido ${pts} de ${N} estrellas.</p><div class="fila"><button class="b pri" id="ot">Jugar otra vez</button><button class="b" id="me">Otro juego</button></div></div>`;$('ot').onclick=()=>{n=pts=0;ronda()};$('me').onclick=menu;$('ot').focus()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)calla()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){calla();dudo=true}});
 menu();
 </script></body></html>
