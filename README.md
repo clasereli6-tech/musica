@@ -15,3 +15,5 @@ Partituras de colores con sonido, por @ravalmes: `partitura-maria-tenia-un-corde
 Estas cuatro llevan la partitura en movimiento y el carrillón debajo. La versión quieta, con la canción entera a la vista, está en `partitura-entera-*.html`.
 
 Vídeos «La nota SI» (`nota-si.mp4`) y «La nota DO agudo» (`nota-do-agudo.mp4`), de @ravalmes. Voz sintética: Piper, modelo es_ES-sharvard-medium, entrenado con Sharvard Corpus (CC BY 3.0).
+
+Vídeo «Las corcheas» (`corcheas.mp4`) y juego «Ta y ti-ti» (`ta-y-ti-ti.html`), de @ravalmes, con la misma voz sintética.
