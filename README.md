@@ -10,4 +10,4 @@ Cuerda. Fotos de Wikimedia Commons, recortadas: Violín, Pianoplonkers (CC BY-SA
 
 Viento. Fotos de Wikimedia Commons, recortadas: Trompeta, Amada44 (CC BY-SA 3.0); Flauta travesera, Thea Paraskevaides (CC BY-SA 4.0); Tuba, Buffet Crampon (CC BY-SA 4.0); Saxofón, muzyczny.pl (CC BY-SA 4.0); Trombón, Yamaha Corporation (CC BY-SA 4.0); Clarinete, Yamaha Corporation (CC BY-SA 4.0); Trompa, BenP (CC BY 2.5); Flauta dulce, Yamaha Corporation (CC BY-SA 4.0). Cada foto mantiene su propia licencia.
 
-`partitura-debajo-de-un-boton.html`: partitura de colores con sonido de «Debajo de un botón» (canción popular), por @ravalmes.
+Partituras de colores con sonido, por @ravalmes: `partitura-maria-tenia-un-corderito.html`, `partitura-himno-de-la-alegria.html`, `partitura-los-pollitos.html` y `partitura-debajo-de-un-boton.html`.
