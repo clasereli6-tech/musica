@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<title>Esta semana en Música</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:8px;font:17px/1.4 "Trebuchet MS",Verdana,sans-serif;color:#22304a;background:transparent}
+#c{background:#fff;border:4px solid #ff8200;border-radius:18px;overflow:hidden;max-width:760px;margin:auto;box-shadow:0 6px 0 #d96c00;animation:s .5s}
+@keyframes s{from{transform:translateY(24px) scale(.97);opacity:0}}@media(prefers-reduced-motion:reduce){#c{animation:none}}
+h1{margin:0;background:#ff8200;color:#22130a;font-size:22px;line-height:1.2;padding:12px 16px}h1 small{display:block;font-size:15px;font-weight:400}
+main{padding:12px 16px 16px}ul{margin:0;padding:0;list-style:none}li{padding:8px 0;border-bottom:1px solid #eadfd3}li b{display:block;font-size:14px;color:#8a4600}
+#k{background:#fff0c2;border:2px solid #d99a00;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-weight:700}
+#l{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}a{background:#1f3a93;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 14px;min-height:44px}a:focus-visible{outline:4px solid #ffb27a}
+p{margin:12px 0 0;font-size:15px}[hidden]{display:none!important}
+</style>
+<div id="c"><h1><span id="t"></span><small id="f"></small></h1><main><div id="k" hidden></div><ul id="u"></ul><div id="l"></div><p id="p"></p></main></div>
+<script>
+{const W='https://sites.google.com/view/clase-musica2ep/',S=n=>W+'situaci%C3%B3n-'+n,P=W+'partituras-carrill%C3%B3n';
+// JUEGOS: enlaces públicos. Si se deja vacío, no sale el botón.
+const M='https://clasereli6-tech.github.io/musica/',JUEGOS={turbo:M+'turbo-notas.html',super:M+'supermercado-musical.html',maria:M+'carrillon-maria.html',himno:M+'carrillon-himno.html',pollitos:M+'carrillon-pollitos.html',boton:M+'carrillon-debajo-de-un-boton.html',pinta:M+'pinta-las-notas.html'};
+const L={mi:['Repasar MI, SOL y LA',S(2)+'#h.h7fv7mk2nogk'],do:['Ver la nota DO',S(2)+'#h.q56zmp52f4rn'],per:['Percusión',S(3)+'#h.xvonwmaqpca'],re:['Ver la nota RE',S(3)+'#h.momw3p2bari'],fa:['Ver la nota FA',S(3)+'#h.8jddvsjfl0ib'],si:['Ver la nota SI',S(3)+'#h.z6eza2aput87'],rep:['Concurso de notas',S(3)+'#h.riyypsg69h3r'],dic:['Dictados en casa',S(3)+'#h.y1eda4qluqx0'],cue:['Cuerda',S(4)+'#h.38z84p8tzfuj'],vie:['Viento',S(4)+'#h.fivzp1oqzrxy'],rit:['Jugar con el ritmo',S(4)+'#h.1r2tsexmwpv1'],fig:['Las figuras',S(5)+'#h.n3bj5xeb27r'],efi:['Ejercicio de figuras',S(5)+'#h.728bjy91tlcd'],com:['Genially de Mario',S(5)+'#h.vpp9myu7o22v'],jue:['Juegos de repaso',W+'repaso'],car:['Carrillón virtual',W+'carrill%C3%B3n-virtual'],
+mar:['Partitura: María',P+'#h.e1nj0lhml8ph'],him:['Partitura: Himno',P+'#h.4qkd3ycqdp87'],pol:['Partitura: Los pollitos',P+'#h.3l4x9pn61r5q'],bot:['Partitura: Debajo de un botón',P+'#h.etls8oa6zswo'],turbo:['Juego: Turbo Notas',JUEGOS.turbo],super:['Juego: El supermercado musical',JUEGOS.super],aM:['Carrillón: María',JUEGOS.maria],aH:['Carrillón: Himno',JUEGOS.himno],aP:['Carrillón: Los pollitos',JUEGOS.pollitos],aB:['Carrillón: Debajo de un botón',JUEGOS.boton],pin:['Juego: Pinta las notas',JUEGOS.pinta],pfa:['Juego: Pinta FA y LA',M+'pinta-fa-y-la.html'],psi:['Juego: Pinta LA y SI',M+'pinta-la-y-si.html'],qui:['Juego: ¿Quién suena?',M+'quien-suena.html'],qcu:['Juego: Cuerda',M+'cuerda.html'],qvi:['Juego: Viento',M+'viento.html'],col:['Juego: Coloca las notas',M+'coloca-las-notas.html']};
+const T2='Martes 2 de marzo: control teórico (notas, percusión, instrumentos y cuerda).',P2='Martes 9 de marzo: control práctico. Tocar María o el Himno.',T3='Martes 25 de mayo: control teórico (8 notas, figuras y compás de 2/4).',P3='Martes 1 de junio: control práctico. Tocar Los pollitos o Debajo de un botón con el grupo.';
+// Cada aviso sale el LUNES a las 8:00 de su semana. Fecha del martes de clase | deberes | botones | aviso de control
+const D=[["2027-01-12",[["Tocar y cantar", "MI, SOL y LA: tocarlas en Turbo Notas, en «Explora», y cantarlas"], ["Ejercicio", "Notas MI, SOL y LA (Situación 2)"]],"mi turbo"],
+["2027-01-19",[["Notas", "Nota nueva: DO"], ["Tocar y cantar", "DO, MI y SOL: tocarlas en Turbo Notas, en «Explora», y cantarlas"], ["Ejercicio", "Notas DO, MI, SOL y LA (Situación 2)"]],"do turbo"],
+["2027-01-26",[["Notas", "Nota nueva: RE"], ["Colorear", "Terminar de colorear la partitura de María tenía un corderito"], ["Tocar y cantar", "María tenía un corderito, primera parte: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "Juego «Pinta las notas»: DO, RE, MI y SOL"]],"re pin mar aM car"],
+["2027-02-02",[["Notas", "Nota nueva: FA"], ["Tocar y cantar", "María tenía un corderito, entera: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "Juego «Pinta FA y LA»"]],"fa pfa mar aM car"],
+["2027-02-09",[["Notas", "Repasar de DO a LA"], ["Colorear", "Terminar de colorear la partitura del Himno de la Alegría"], ["Tocar y cantar", "Himno de la Alegría, primera parte: tocarlo en el carrillón virtual y cantarlo con el nombre de las notas"], ["Ejercicio", "Juego «¿Quién suena?»: percusión"]],"per qui him aH car"],
+["2027-02-16",[["Notas", "Nota nueva: SI"], ["Tocar y cantar", "Himno de la Alegría, entero: tocarlo en el carrillón virtual y cantarlo con el nombre de las notas"], ["Ejercicio", "Juego «Pinta LA y SI»"]],"si psi him aH car"],
+["2027-02-23",[["Notas", "Nota nueva: DO agudo. Repasar las 8 notas"], ["Tocar y cantar", "María y el Himno: tocarlos en el carrillón virtual y cantarlos con el nombre de las notas"], ["Ejercicio", "Juego «¿Quién suena?»: cuerda"]],"cue qcu mar him aM aH car",T2],
+["2027-03-02",[["Notas", "Las 8 notas"], ["Tocar y cantar", "María y el Himno: tocarlos en el carrillón virtual sin parar y cantarlos"]],"mar him aM aH car",P2],
+["2027-03-09",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Tocar y cantar la canción que más os guste"], ["Ejercicio", "Juego «Coloca las notas»"]],"col car"],
+["2027-03-16",[["Notas", "Las 8 notas"], ["Colorear", "Terminar de colorear la partitura de Los pollitos"], ["Tocar y cantar", "Los pollitos, primera mitad: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "Juego «¿Quién suena?»: viento"]],"vie qvi pol aP car"],
+["2027-03-30",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos, entera: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "«Adivina el ritmo» (Situación 4)"], ["Preguntar en casa", "Ficha 1: preguntar en casa por una canción de su infancia. Traerla el 6 de abril"]],"rit pol aP car"],
+["2027-04-06",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos, entera: tocarla en el carrillón virtual sin parar y cantarla"], ["Ejercicio", "«Ritmos de colores» (Situación 4)"]],"rit pol aP car"],
+["2027-04-13",[["Notas", "Las 8 notas"], ["Colorear", "Terminar de colorear la partitura de Debajo de un botón"], ["Tocar y cantar", "Debajo de un botón, primera mitad: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "Repasar las figuras (Situación 5)"]],"efi bot aB car"],
+["2027-04-20",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Debajo de un botón, entera: tocarla en el carrillón virtual y cantarla con el nombre de las notas"], ["Ejercicio", "Genially de Mario: repetir la parte vista en clase (Situación 5)"]],"com bot aB car"],
+["2027-04-27",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos y Debajo de un botón: tocarlas en el carrillón virtual y cantarlas con el nombre de las notas"], ["Ejercicio", "El supermercado musical: «Aprende» y «Completa»"]],"super pol bot aP aB car"],
+["2027-05-04",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos y Debajo de un botón: tocarlas en el carrillón virtual y cantar la letra"], ["Ejercicio", "El supermercado musical: «Crea», con negras y corcheas"]],"super pol bot aP aB car"],
+["2027-05-11",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos y Debajo de un botón: tocarlas en el carrillón virtual y cantar la letra"], ["Ejercicio", "El supermercado musical: «Crea», con blanca y silencio"]],"super pol bot aP aB car"],
+["2027-05-18",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Los pollitos y Debajo de un botón: tocarlas en el carrillón virtual sin parar y cantarlas"], ["Ejercicio", "Genially de Mario y supermercado: repasar para el control"]],"com super pol bot aP aB car",T3],
+["2027-05-25",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Elegir Los pollitos o Debajo de un botón: tocarla en el carrillón virtual sin parar y cantarla"]],"pol bot aP aB car",P3],
+["2027-06-01",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Tocar y cantar la canción que más os guste"], ["Ejercicio", "Un juego de la página Repaso"]],"jue car"],
+["2027-06-08",[["Notas", "Las 8 notas"], ["Tocar y cantar", "Tocar y cantar las canciones del concierto"]],"pol bot aP aB car"],
+["2027-06-15",[["Notas", "Repaso del curso"], ["Tocar y cantar", "Tocar y cantar vuestra canción favorita"]],"jue car"]];
+const $=i=>document.getElementById(i),dia=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)},n=new Date(),h=new Date(n.getFullYear(),n.getMonth(),n.getDate()),HORA=8,lun=s=>{const d=dia(s);d.setDate(d.getDate()-1);d.setHours(HORA);return d};
+const li=(a,b)=>{if(!b)return;const x=document.createElement('li'),y=document.createElement('b');y.textContent=a;x.append(y,b);$('u').append(x)};
+const bot=q=>q.split(' ').forEach(k=>{if(!L[k][1])return;const a=document.createElement('a');a.textContent=L[k][0];a.href=L[k][1];a.target='_blank';a.rel='noopener';$('l').append(a)});
+let i=-1;D.forEach((w,k)=>{if(lun(w[0])<=n)i=k});
+const largo=d=>d.toLocaleDateString('es-ES',{day:'numeric',month:'long'}),libre=(t,f,x,b)=>{$('t').textContent=t;$('f').textContent=f;li('Para no perder el ritmo',x);bot(b);$('p').textContent='¡A descansar!'};
+if(i<0)libre('¡Felices vacaciones!','Volvemos con música el 12 de enero','Tocar MI, SOL y LA cuando apetezca.','mi car');
+else if(h>=dia('2027-06-19'))libre('¡Feliz verano!','Hasta el próximo curso','Tocar vuestras canciones favoritas.','jue car');
+else if(n>=lun('2027-03-23')&&n<lun('2027-03-30'))libre('Semana Santa','Volvemos el martes 30 de marzo','Tocar Los pollitos, primera mitad.','pol car');
+else{const w=D[i],l=lun(w[0]),e=lun(w[0]);e.setDate(e.getDate()+6);$('t').textContent='Esta semana en Música';$('f').textContent=`Del lunes ${largo(l)} al domingo ${largo(e)}`;
+const c=[i&&D[i-1][3]&&h<=dia(w[0])?D[i-1][3]:'',w[3]].filter(Boolean);if(c.length){$('k').hidden=false;c.forEach(x=>{const y=document.createElement('div');y.textContent=x;$('k').append(y)})}w[1].forEach(x=>li(x[0],x[1]));bot(w[2]);$('p').textContent='Con 10 minutos dos días es suficiente. Lo demás de la web llegará más adelante.'}}
+</script>
