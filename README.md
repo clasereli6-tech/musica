@@ -11,3 +11,5 @@ Cuerda. Fotos de Wikimedia Commons, recortadas: Violín, Pianoplonkers (CC BY-SA
 Viento. Fotos de Wikimedia Commons, recortadas: Trompeta, Amada44 (CC BY-SA 3.0); Flauta travesera, Thea Paraskevaides (CC BY-SA 4.0); Tuba, Buffet Crampon (CC BY-SA 4.0); Saxofón, muzyczny.pl (CC BY-SA 4.0); Trombón, Yamaha Corporation (CC BY-SA 4.0); Clarinete, Yamaha Corporation (CC BY-SA 4.0); Trompa, BenP (CC BY 2.5); Flauta dulce, Yamaha Corporation (CC BY-SA 4.0). Cada foto mantiene su propia licencia.
 
 Partituras de colores con sonido, por @ravalmes: `partitura-maria-tenia-un-corderito.html`, `partitura-himno-de-la-alegria.html`, `partitura-los-pollitos.html` y `partitura-debajo-de-un-boton.html`.
+
+Estas cuatro llevan la partitura en movimiento y el carrillón debajo. La versión quieta, con la canción entera a la vista, está en `partitura-entera-*.html`.
