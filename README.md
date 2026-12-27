@@ -26,4 +26,6 @@ App «Dictados de Música 3º» (`dictados-musica-3.html`), de @ravalmes: dictad
 
 Fichas interactivas «Percusión y ritmo» (`ficha-percusion-y-ritmo.html`) e «Instrumentos de viento» (`ficha-viento.html`), de @ravalmes. Usan las mismas fotos y sonidos que los juegos de 2º, con sus licencias, y cuatro fotos más de Wikimedia Commons, recortadas y ajustadas: Oboe y fagot, Yamaha Corporation (CC BY-SA 4.0); Batería, Danel Solabarrieta (CC BY-SA 2.5); Aro de sonajas, Serg Childed (CC BY-SA 4.0). Los sonidos de oboe y fagot salen también de FluidR3 GM.
 
+Ficha interactiva «Matices y repetición» (`ficha-matices-y-repeticion.html`), de @ravalmes: acento en compás de 3, matices y signos de repetición. La clave de sol y los signos p, mf y f son de la fuente Bravura, de Steinberg, licencia SIL OFL 1.1.
+
 Recuadro «Deberes de esta semana» (`deberes-musica-3.html`): cambia solo cada lunes.
