@@ -27,5 +27,5 @@ else{$('t').textContent=A.titulo;$('f').textContent=`Del ${largo(dia(w.l))} al $
  w.h.forEach(x=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=x[0];l.append(b,x[1]);$('u').append(l)});
  const t=w.h.map(x=>x[1]).join(' ').toLowerCase();A.enlaces.filter(e=>e.b.some(z=>t.includes(z.toLowerCase()))).forEach(e=>{const a=document.createElement('a');a.textContent=e.n;a.href=e.u;a.target='_blank';a.rel='noopener';$('l').append(a)});$('p').textContent=A.nota||''}
 // Dentro de otra web, si no cabe entero (móvil), sale la versión corta con un botón
-const cabe=()=>{if(self===top)return;const b=document.body;b.classList.remove('corto');b.classList.toggle('corto',innerHeight<420&&$('c').offsetHeight+16>innerHeight)};cabe();addEventListener('resize',cabe);document.fonts&&document.fonts.ready.then(cabe)}
+const cabe=()=>{if(self===top)return;const b=document.body;b.classList.remove('corto');b.classList.toggle('corto',innerHeight<460&&$('c').offsetHeight+16>innerHeight);const c=$('c');c.style.zoom=1;if(!b.classList.contains('corto')&&innerWidth>=700)c.style.zoom=Math.max(1,Math.min(1.35,(innerHeight-24)/c.offsetHeight,(innerWidth-20)/760))};cabe();addEventListener('resize',cabe);document.fonts&&document.fonts.ready.then(cabe)}
 </script></body></html>
