@@ -23,3 +23,7 @@ Juego «¿De qué familia es?» (`familias.html`), de @ravalmes: cuerda, viento 
 ## Música de 3º
 
 App «Dictados de Música 3º» (`dictados-musica-3.html`), de @ravalmes: dictados de notas, por su nombre, y de figuras en compás binario, con flauta y pulso. Usa la voz del propio aparato.
+
+Fichas interactivas «Percusión y ritmo» (`ficha-percusion-y-ritmo.html`) e «Instrumentos de viento» (`ficha-viento.html`), de @ravalmes. Usan las mismas fotos y sonidos que los juegos de 2º, con sus licencias, y cuatro fotos más de Wikimedia Commons, recortadas y ajustadas: Oboe y fagot, Yamaha Corporation (CC BY-SA 4.0); Batería, Danel Solabarrieta (CC BY-SA 2.5); Aro de sonajas, Serg Childed (CC BY-SA 4.0). Los sonidos de oboe y fagot salen también de FluidR3 GM.
+
+Recuadro «Deberes de esta semana» (`deberes-musica-3.html`): cambia solo cada lunes.
