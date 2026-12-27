@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dictados de Música 3º</title>
+<meta name="claude:search" content="Dictados musicales para clase, preparados por días. La app dice seguidos los nombres de las notas y toca el ritmo con una flauta, sobre un pulso, en compás de dos tiempos. Se colocan tocando un pentagrama grande de colores o los carritos del ritmo, y un botón enseña la solución para corregir. Parece una pizarra magnética.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe5fb,#141a38);--ink:light-dark(#1c2342,#eef1ff);--card:light-dark(#fff,#222a52);--line:light-dark(#b9c3ec,#46519a);--indigo:#3949ab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1{font:600 clamp(22px,3vw,32px)/1.1 Fredoka,Nunito,sans-serif;margin:0 auto 0 0}
+button,select{font:inherit;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+header{background:var(--indigo);color:#fff;padding:10px max(16px,4vw)}
+header .fila,main{max-width:1160px;margin:auto}
+header img{width:46px;height:46px;border-radius:50%}
+main{padding:14px max(16px,2vw) 24px;display:grid;gap:12px}
+#dia{flex:1 1 230px;max-width:100%}
+#pizarra{background:#fffef9;color:#1c2342;border:10px solid #c9ced9;border-radius:18px;box-shadow:0 5px 0 #9aa2b5;padding:6px}
+#pizarra svg{display:block;width:100%;max-height:62vh;touch-action:none;cursor:pointer}
+#pizarra text{font-family:Fredoka,Nunito,sans-serif;font-weight:600;pointer-events:none}
+#msg{min-height:1.4em;text-align:center;font-size:clamp(17px,2vw,22px);margin:2px 8px 6px}
+.man{justify-content:center;margin-top:4px}
+.man button{font-size:20px;min-height:56px;padding-inline:28px}
+#oir{background:#f9a825;border-color:#f9a825;color:#231800}
+label{display:flex;align-items:center;gap:8px}input{width:140px;accent-color:#f9a825}#seg{min-width:3em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="fila"><img alt="Avatar de @ravalmes" src="data:image/jpeg;base64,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"><h1>Dictados de Música 3º</h1><span>@ravalmes</span></div></header>
+<main>
+<div class="fila"><select id="dia" aria-label="Día de clase"></select><button id="tm">Notas</button><button id="tr">Figuras</button><span id="nums" class="fila"></span></div>
+<div id="pizarra"><svg id="p" role="application" aria-label="Pizarra del dictado"></svg><p id="msg" role="status"></p></div>
+<div class="fila man"><button id="oir">Dictar</button><button id="todo">Ver solución</button><label id="lp">Pausa <input type="range" id="pausa" min="1.5" max="8" step=".5" value="3"><span id="seg"></span></label><label id="lv">Velocidad <input type="range" id="vel" min="40" max="90" step="5" value="60"></label></div>
+</main>
+<script>
+{
+// ---- Un objeto por día. m: dictados de notas; r: de figuras, siempre en compás de 2
+// N negra, C dos corcheas, S silencio de negra, B blanca. f: figuras que pueden salir ese día
+const DIAS=[
+{"d":"2027-01-11","n":4,"v":["LA","SI"],"m":[["SI","LA","SI","SI"]]},
+{"d":"2027-01-18","n":4,"v":["SOL","LA","SI"],"m":[["SOL","LA","SOL","SI"],["SI","LA","LA","SOL"],["LA","SOL","SI","LA"]],"r":[["N","C","N","N"],["C","N","C","N"]],"f":"NC"},
+{"d":"2027-01-25","n":4,"v":["SOL","LA","SI"],"m":[["SOL","SI","LA","SOL"]],"r":[["C","N","N","C"]],"f":"NC"},
+{"d":"2027-02-01","n":4,"v":["SOL","LA","SI","DO'"],"m":[["SI","DO'","LA","SOL"]]},
+{"d":"2027-02-08","n":4,"v":["SOL","LA","SI","DO'"],"m":[["SOL","SI","DO'","LA"]],"r":[["N","C","N","S"]],"f":"NCS"},
+{"d":"2027-02-22","n":4,"v":["SOL","LA","SI","DO'"],"m":[["DO'","LA","SI","SOL"]],"r":[["C","S","N","N"]],"f":"NCS"},
+{"d":"2027-03-15","n":5,"v":["SOL","LA","SI","DO'"],"m":[["DO'","SI","LA","SI","SOL"]]},
+{"d":"2027-04-05","n":4,"v":["FA","SOL","LA"],"m":[["SOL","FA","LA","SOL"]]},
+{"d":"2027-04-12","n":4,"v":["MI","FA","SOL"],"m":[["SOL","MI","FA","SOL"]]},
+{"d":"2027-04-19","n":5,"v":["MI","FA","SOL","LA","SI","DO'"],"m":[["SOL","SI","DO'","LA","FA"]]},
+{"d":"2027-04-26","n":4,"v":["RE","MI","FA","SOL"],"m":[["MI","RE","FA","SOL"]],"r":[["C","N","B"]],"f":"NCB"},
+{"d":"2027-05-03","n":5,"v":["DO","RE","MI","FA","SOL"],"m":[["MI","SOL","FA","RE","DO"]],"r":[["N","N","C","N"]],"f":"NCB"},
+{"d":"2027-05-10","n":5,"v":["DO","RE","MI","FA","SOL"],"m":[["DO","RE","MI","DO","SOL"]]},
+{"d":"2027-05-17","n":5,"v":["DO","RE","MI","FA","SOL","LA","SI","DO'"],"m":[["DO","MI","SOL","LA","FA"]],"r":[["N","S","C","N"]],"f":"NCSB"},
+{"d":"2027-06-07","n":5,"v":["DO","RE","MI","FA","SOL"],"m":[["MI","MI","FA","SOL","SOL"]]},
+{"d":"2027-06-14","n":4,"v":["DO","RE","MI","FA","SOL","LA","SI","DO'"],"m":[null],"libre":1}
+];
+const G={"clef": "M376 415C374 427 376 428 382 434C490 535 572 662 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C153 432 0 289 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 750 435 660 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z", "rest": "M78 -38C94 -58 108 -77 121 -98C123 -102 127 -110 127 -112C127 -113 127 -115 126 -116C124 -120 120 -121 115 -121C111 -121 103 -119 99 -118C98 -118 96 -118 95 -118L87 -115C35 -115 1 -162 1 -211C1 -261 44 -310 117 -366C125 -372 135 -375 143 -375C150 -375 157 -373 158 -369C159 -366 160 -364 160 -362C160 -353 152 -345 144 -338C131 -338 120 -311 118 -302C115 -294 114 -285 114 -276C114 -235 135 -203 177 -203C206 -203 239 -214 256 -220L257 -221C261 -222 263 -222 265 -222C268 -222 270 -221 270 -218C270 -206 244 -173 233 -161C195 -115 164 -78 164 -22C164 -21 164 -20 164 -19L165 -12C165 -11 165 -10 165 -9C169 49 205 97 231 138C234 143 235 148 235 153C235 163 231 172 231 172C231 172 83 348 66 365C61 370 54 373 48 373C38 373 28 366 28 352C28 347 29 342 32 336C36 325 93 274 93 202C93 165 78 122 33 75C23 65 19 54 19 46C19 32 29 22 29 22Z"};
+const NT={DO:{p:-2,c:'#e53935'},RE:{p:-1,c:'#fb8c00'},MI:{p:0,c:'#fdd835'},FA:{p:1,c:'#43a047'},SOL:{p:2,c:'#29b6e8'},LA:{p:3,c:'#1e4fb8'},SI:{p:4,c:'#8e24aa'},"DO'":{p:5,c:'#e53935'}};
+const TODAS=Object.keys(NT),M=2,NOMF={N:'negra',C:'corcheas',S:'silencio',B:'blanca'},DICE={"DO'":'do agudo',SI:'sí'};
+const $=i=>document.getElementById(i),INK='#1c2342',nom=n=>n.replace("'",'’');
+const ES=['ene','feb','mar','abr','may','jun'],fecha=d=>{const[,m,a]=d.split('-').map(Number);return `lun ${a} ${ES[m-1]}`};
+let q={d:0,t:'m',k:0},est={},actual=[],rel=[];
+const D=()=>DIAS[q.d],E=()=>est[[q.d,q.t,q.k]]??={u:[],ver:false,ya:false};
+const celdas=a=>a.flatMap(x=>x==='B'?['B','-']:[x]);           // una casilla por pulso; '-' es el segundo de la blanca
+const meta=()=>{const s=D()[q.t]?.[q.k];return s&&(q.t==='m'?s:celdas(s))};
+const largo=()=>q.t==='m'?D().n:4;
+
+// ---- Dibujo
+const T=(x,y,t,s,c=INK)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle">${t}</text>`;
+const L=(a,b,c,d,w=3)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`;
+function figura(x,cx,y){
+  const cab=(X,h)=>`<ellipse cx="${X}" cy="${y}" rx="17" ry="13" transform="rotate(-20 ${X} ${y})" fill="${h?'#fffef9':INK}" stroke="${INK}" stroke-width="${h?6:2}"/>`,st=X=>L(X+15,y-5,X+15,y-92,5);
+  if(x==='N')return cab(cx)+st(cx);if(x==='B')return cab(cx,1)+st(cx);
+  if(x==='C')return cab(cx-30)+cab(cx+26)+st(cx-30)+st(cx+26)+L(cx-15,y-90,cx+41,y-90,12);
+  if(x==='S')return `<path d="${G.rest}" transform="translate(${cx-20} ${y-45}) scale(.17 -.17)" fill="${INK}"/>`;return ''}
+const X=i=>q.t==='m'?175+i*150:96+i*150+Math.floor(i/M)*24;
+function pinta(){
+  const e=E(),s=meta(),n=largo(),ver=e.ver&&s;let g='';
+  const pie=(i,x,y,t)=>ver?T(x,y,t,32,e.u[i]===s[i]?'#1b7a34':e.u[i]?'#c62828':INK):T(x,y,i+1,32,'#5b6385');
+  if(q.t==='m'){
+    const W=200+n*150,Y=p=>220-p*20;$('p').setAttribute('viewBox',`0 0 ${W} 345`);
+    for(const c of actual)g+=`<rect x="${X(c)}" y="8" width="130" height="328" rx="16" fill="#fff0b8"/>`;
+    for(let k=0;k<5;k++)g+=L(14,Y(k*2),W-14,Y(k*2));
+    g+=`<path d="${G.clef}" transform="translate(28 ${Y(2)}) scale(.16 -.16)" fill="${INK}"/>`;
+    const nota=(o,x,a)=>{const v=NT[o],y=Y(v.p);return (v.p===-2?L(x-40,y,x+40,y):'')+(a?`<circle cx="${x}" cy="${y}" r="23" fill="none" stroke="${v.c}" stroke-width="7" stroke-dasharray="9 7"/>`:`<circle cx="${x}" cy="${y}" r="24" fill="${v.c}" stroke="${INK}" stroke-width="3"/><circle cx="${x-8}" cy="${y-9}" r="6" fill="#fff" opacity=".55"/>`)};
+    for(let i=0;i<n;i++){const x=X(i)+65,u=e.u[i];if(u)g+=nota(u,x);
+      if(ver&&u!==s[i])g+=nota(s[i],u&&Math.abs(NT[u].p-NT[s[i]].p)<3?x+48:x,!!u);
+      g+=pie(i,x,322,s?nom(s[i]):'')}
+  }else{
+    $('p').setAttribute('viewBox',`0 0 740 300`);g+=T(44,120,2,64)+`<g transform="translate(8 72) scale(.72)">${figura('N',44,165)}</g>`;
+    for(let b=0;b<n;b+=M){const a=X(b)-6;g+=`<rect x="${a}" y="30" width="302" height="186" rx="14" fill="#e8ecff" stroke="#3949ab" stroke-width="5"/>`+[a+45,a+257].map(z=>`<circle cx="${z}" cy="230" r="12" fill="#3949ab"/>`).join('')}
+    const v=ver?s:e.u;
+    for(let i=0;i<n;i++){if(v[i]==='-')continue;const x=X(i)+4,dos=v[i]==='B';
+      g+=`<rect x="${x}" y="42" width="${dos?280:130}" height="162" rx="12" fill="${actual.includes(i)?'#fff0b8':'#fffef9'}" stroke="#9aa2b5" stroke-width="3" ${v[i]?'':'stroke-dasharray="10 8"'}/>`+figura(v[i],x+(dos?75:60),170)}
+    for(let i=0;i<n;i++)if(!(ver&&s[i]==='-'))g+=pie(i,X(i)+69,282,ver?NOMF[s[i]]:'')}
+  for(let i=0;i<n;i++)g+=`<rect class="h" data-i="${i}" tabindex="0" role="button" aria-label="${q.t==='m'?'Nota':'Pulso'} ${i+1}: ${e.u[i]?(q.t==='m'?nom(e.u[i]):NOMF[e.u[i]]||'blanca'):'vacío'}" x="${X(i)}" y="4" width="136" height="${q.t==='m'?282:236}" fill="transparent"/>`;
+  $('p').innerHTML=g}
+const di=t=>$('msg').textContent=t;
+function ui(){const d=D(),e=E();$('dia').value=q.d;
+  $('tm').hidden=$('tr').hidden=!d.r;$('tm').setAttribute('aria-pressed',q.t==='m');$('tr').setAttribute('aria-pressed',q.t==='r');
+  const l=d[q.t];$('nums').innerHTML=l.length>1?l.map((_,i)=>`<button data-k="${i}" aria-pressed="${i===q.k}" aria-label="Dictado ${i+1}">${i+1}</button>`).join(''):'';
+  $('oir').textContent=e.ya?'Repetir':'Dictar';$('todo').hidden=!meta();$('todo').textContent=e.ver?'Ocultar solución':'Ver solución';
+  $('lp').hidden=q.t==='r';$('lv').hidden=q.t!=='r';$('seg').textContent=$('pausa').value.replace('.',',')+' s';pinta()}
+function inicio(){di(!meta()?'La clase elige: tocad el pentagrama para poner cuatro notas.':q.t==='m'?`${D().n} notas. Tocad el pentagrama para ponerlas.`:'Dos compases de 2. Tocad cada casilla hasta que salga la figura.')}
+function ir(o){para();Object.assign(q,o);if(!('k'in o))q.k=0;if(!D().r)q.t='m';ui();inicio()}
+
+// ---- Colocar tocando la pizarra
+const lugar=ev=>{const z=new DOMPoint(ev.clientX,ev.clientY).matrixTransform($('p').getScreenCTM().inverse());return{i:Array.from({length:largo()},(_,i)=>i).find(i=>z.x>=X(i)&&z.x<X(i)+148)??-1,n:TODAS[Math.max(0,Math.min(7,Math.round((220-z.y)/20)+2))]}};
+let mueve=null;
+function figuraSig(i){const e=E(),op=[...D().f].filter(x=>x!=='B'||i%M===0);let v=e.u[i];
+  if(v==='-'){e.u[i-1]=undefined;v=undefined}if(v==='B')e.u[i+1]=undefined;
+  const s=op[op.indexOf(v)+1];e.u[i]=s;if(s==='B')e.u[i+1]='-'}
+$('p').onpointerdown=ev=>{const a=lugar(ev),e=E();if(a.i<0||e.ver)return;ev.preventDefault();para();
+  if(q.t==='r'){figuraSig(a.i);return ui()}
+  mueve={i:a.i,antes:e.u[a.i]};e.u[a.i]=a.n;try{$('p').setPointerCapture(ev.pointerId)}catch{}pinta()};
+$('p').onpointermove=ev=>{if(!mueve)return;const n=lugar(ev).n,e=E();if(e.u[mueve.i]!==n){e.u[mueve.i]=n;mueve.movio=true;pinta()}};
+$('p').onpointerup=$('p').onpointercancel=()=>{if(!mueve)return;const e=E();if(!mueve.movio&&mueve.antes===e.u[mueve.i])e.u[mueve.i]=undefined;mueve=null;pinta()};
+$('p').onkeydown=ev=>{const i=+ev.target.dataset?.i,e=E();if(isNaN(i)||e.ver)return;
+  if(q.t==='r'){if(ev.key!=='Enter'&&ev.key!==' ')return;figuraSig(i)}
+  else if(ev.key==='ArrowUp'||ev.key==='ArrowDown')e.u[i]=TODAS[Math.max(0,Math.min(7,(e.u[i]?TODAS.indexOf(e.u[i]):4)+(ev.key==='ArrowUp'?1:-1)))];
+  else if(ev.key==='Delete'||ev.key==='Backspace')e.u[i]=undefined;else return;
+  ev.preventDefault();pinta();$('p').querySelector(`.h[data-i="${i}"]`)?.focus()};
+
+// ---- Dictar con la voz del aparato: todo seguido, con la pausa elegida
+let ac,bus,vez=0,auL=null,auD=false;
+const luego=(s,f)=>rel.push(setTimeout(f,s*1000));
+function para(){rel.forEach(clearTimeout);rel=[];actual=[];vez++;if(bus){const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.01);setTimeout(()=>b.disconnect(),120)}try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch{}}
+const sinVoz=()=>di('Este aparato no habla en español. Pulsa «Ver solución» y díctalo tú.');
+function habla(t){
+  if(!('speechSynthesis'in window)){para();pinta();return sinVoz()}
+  const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.8;
+  const v=speechSynthesis.getVoices(),z=v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang.startsWith('es'));if(z)u.voice=z;
+  const tanda=rel;let ok=false;u.onstart=()=>ok=true;u.onerror=e=>{if(rel===tanda&&!/cancel|interrupt/.test(e.error)){para();pinta();sinVoz()}};
+  speechSynthesis.speak(u);tanda.push(setTimeout(()=>{if(!ok){para();pinta();sinVoz()}},4000))}
+// ---- Figuras: flauta (nota SI) sobre el pulso. En iPhone el audio puede quedarse parado: se detecta y se crea de nuevo
+function crea(){if(ac)try{ac.onstatechange=null;ac.close().catch(()=>{})}catch{}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new(window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{auL=null};auL=null;auD=false;bus=null}
+const parado=()=>auL&&ac.state==='running'&&performance.now()-auL.p>400&&ac.currentTime-auL.c<.05;
+async function vivo(){if(!ac||auD||ac.state==='closed'||parado())crea();for(let k=0;k<2&&ac.state!=='running';k++){if(k)crea();await Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))])}if(!auL)auL={p:performance.now(),c:ac.currentTime};return ac.state==='running'}
+function pulso(t,fuerte){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=fuerte?330:247;g.gain.setValueAtTime(fuerte?.4:.26,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(g).connect(bus);o.start(t);o.stop(t+.13)}
+function flauta(t,dur){const f=987.77,g=ac.createGain(),v=ac.createOscillator(),vg=ac.createGain(),at=Math.min(.05,dur*.2),fin=Math.min(.09,dur*.3); // como en las partituras del blog
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+at);g.gain.setValueAtTime(.38,t+dur-fin);g.gain.linearRampToValueAtTime(0,t+dur);g.connect(bus);
+  v.frequency.value=5;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.004,t+.35);v.connect(vg);
+  for(const[m,a]of[[1,1],[2,.14],[3,.05]]){const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*m;og.gain.value=a;vg.connect(o.frequency);o.connect(og).connect(g);o.start(t);o.stop(t+dur+.05)}
+  v.start(t);v.stop(t+dur+.05)}
+async function ritmo(){
+  para();const e=E(),s=meta(),mia=vez;try{if(!await vivo()||mia!==vez)return mia===vez&&di('No sale el sonido. Pulsad otra vez.')}catch(x){console.error(x);return di('No sale el sonido. Pulsad otra vez.')}
+  bus=ac.createGain();bus.gain.value=.9;bus.connect(ac.destination);
+  const b=60/$('vel').value,t0=ac.currentTime+.12;
+  for(let i=0;i<4;i++)pulso(t0+i*b,i%M===0);
+  s.forEach((x,i)=>{const t=t0+(4+i)*b;pulso(t,i%M===0);if(x==='N')flauta(t,b*.82);if(x==='B')flauta(t,b*1.85);if(x==='C'){flauta(t,b*.4);flauta(t+b/2,b*.4)}luego(.12+(4+i)*b,()=>{actual=[i];pinta()})});
+  di('Cuatro pulsos de entrada y después la flauta.');e.ya=true;$('oir').textContent='Repetir';pinta();
+  luego((8+.3)*b,()=>{actual=[];pinta();if(!e.ver)inicio()})}
+function dicta(){
+  if(q.t==='r')return ritmo();
+  const e=E(),s=meta()||(Array.from({length:4},(_,i)=>e.u[i]).every(Boolean)&&e.u);if(!s)return di('Primero poned las cuatro notas.');
+  para();const p=+$('pausa').value,l=s.map((x,i)=>[x==='DO'&&D().v.includes("DO'")?'do grave':DICE[x]||x.toLowerCase(),[i],p]); // [nombre, casilla, segundos hasta la siguiente]
+  let t=0;l.forEach(([x,c,w],k)=>{const f=()=>{actual=c;pinta();habla(x)};k?luego(t,f):f();t+=w});
+  if(!('speechSynthesis'in window))return;di('Escuchad y escribid.');e.ya=true;$('oir').textContent='Repetir';luego(t,()=>{actual=[];pinta();if(!e.ver)inicio()})}
+function solucion(){para();const e=E(),s=meta();
+  if(e.ver){e.ver=false;e.u=[];ui();return inicio()}
+  e.ver=true;ui();const tot=s.filter(x=>x!=='-').length,b=s.filter((x,i)=>x!=='-'&&e.u[i]===x).length;
+  di(!e.u.some(Boolean)?'Solución.':b===tot?'¡Perfecto! Todo bien.':`${b} de ${tot} bien.`+(q.t==='m'?' El círculo de rayas es la nota correcta.':''))}
+
+// ---- Botones y arranque en la clase de esta semana, o en la siguiente
+$('dia').innerHTML=DIAS.map((d,i)=>`<option value="${i}">${fecha(d.d)} · ${d.ct?'control · ':''}${d.libre?'la clase elige':(d.m.length>1?d.m.length+' dictados de ':'')+d.n+' notas'}${d.r?' y figuras':''}</option>`).join('');
+$('dia').onchange=e=>ir({d:+e.target.value,t:'m'});$('tm').onclick=()=>ir({t:'m'});$('tr').onclick=()=>ir({t:'r'});
+$('nums').onclick=e=>{const b=e.target.closest('button');if(b)ir({k:+b.dataset.k})};
+$('oir').onclick=dicta;$('todo').onclick=solucion;
+try{const v=localStorage.getItem('dictados3-pausa');if(v)$('pausa').value=v}catch{}
+try{const v=localStorage.getItem('dictados3-vel');if(v)$('vel').value=v}catch{}
+$('vel').onchange=()=>{try{localStorage.setItem('dictados3-vel',$('vel').value)}catch{}};
+$('pausa').oninput=()=>{$('seg').textContent=$('pausa').value.replace('.',',')+' s';try{localStorage.setItem('dictados3-pausa',$('pausa').value)}catch{}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){auD=true;para();pinta()}});
+try{speechSynthesis.getVoices()}catch{}
+const h=new Date(),hoy=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+q.d=DIAS.findIndex(d=>{const[y,m,a]=d.d.split('-').map(Number);return new Date(y,m-1,a+4)>=hoy});if(q.d<0)q.d=DIAS.length-1;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q3:q,est3:est}));
+const go=o=>{if(o?.q3&&DIAS[o.q3.d]){q=o.q3;est=o.est3||{}}ui();inicio()};
+hot?.ready?hot.ready(go):go(hot?.data);
+}
+</script></body></html>

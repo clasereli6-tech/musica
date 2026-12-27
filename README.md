@@ -19,3 +19,7 @@ Vídeos «La nota SI» (`nota-si.mp4`) y «La nota DO agudo» (`nota-do-agudo.mp
 Vídeo «Las corcheas» (`corcheas.mp4`) y juego «Ta y ti-ti» (`ta-y-ti-ti.html`), de @ravalmes, con la misma voz sintética.
 
 Juego «¿De qué familia es?» (`familias.html`), de @ravalmes: cuerda, viento y percusión, y el intruso. Usa las mismas fotos y sonidos que los juegos «¿Quién suena?», con sus licencias.
+
+## Música de 3º
+
+App «Dictados de Música 3º» (`dictados-musica-3.html`), de @ravalmes: dictados de notas, por su nombre, y de figuras en compás binario, con flauta y pulso. Usa la voz del propio aparato.
